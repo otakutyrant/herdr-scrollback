@@ -1,0 +1,6 @@
+use tasks/list_comments.nu list-comments
+
+# List labeled source comments and their locations.
+export def "nur comments list" [...categories: string]: nothing -> table {
+    list-comments ...$categories
+}

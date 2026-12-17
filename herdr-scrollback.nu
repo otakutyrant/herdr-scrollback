@@ -13,6 +13,9 @@ def "main open" []: nothing -> nothing {
     }
     let herdr = $env.HERDR_BIN_PATH
 
+    # #WORKAROUND: Pass the source pane ID explicitly when opening a Herdr overlay.
+    # Date: 2026-12-18
+    # Status: Pending
     # Overlays open over Herdr's active pane. Pass the originating pane to
     # the pager explicitly because the overlay has its own pane ID.
     let opened = (
@@ -25,7 +28,7 @@ def "main open" []: nothing -> nothing {
     }
 }
 
-# Display a snapshot of the source pane from before the overlay was opened.
+# Display a snapshot of the originating pane in the overlay.
 def "main view" []: nothing -> string {
     let pane = $env.HERDR_SCROLLBACK_SOURCE_PANE?
     if $pane == null or ($env.HERDR_SOCKET_PATH? == null) {
@@ -42,9 +45,14 @@ def "main view" []: nothing -> string {
         exit $capture.exit_code
     }
 
-    # Keep Page in this overlay when Herdr was launched from Neovim.
+    # #WORKAROUND: Hide NVIM to keep Page in the overlay when Herdr was launched from Neovim.
+    # Date: 2026-12-18
+    # Status: Pending
     hide-env --ignore-errors NVIM
-    # Herdr can end on an ANSI reset, and Page needs the final newline.
+    # #WORKAROUND: Append a final newline when Herdr's capture lacks one.
+    # Date: 2026-12-18
+    # Status: Pending
+    # Herdr can end the capture on an ANSI reset, which Page needs followed by a newline.
     let output = if ($capture.stdout | str ends-with (char newline)) {
         $capture.stdout
     } else {
