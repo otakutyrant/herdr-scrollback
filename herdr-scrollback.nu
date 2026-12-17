@@ -15,9 +15,11 @@ def "main open" []: nothing -> nothing {
 
     # #WORKAROUND: Pass the source pane ID explicitly when opening a Herdr overlay.
     # Date: 2026-12-18
-    # Status: Pending
-    # Overlays open over Herdr's active pane. Pass the originating pane to
-    # the pager explicitly because the overlay has its own pane ID.
+    # Status: https://github.com/herdrdev/herdr/blob/master/CONTRIBUTING.md A human can request support for targeting the invoking pane in Discussions.
+    # Herdr 0.9.5 and preview 47171967debc take overlay context from the pane
+    # active at open time. Keep the action's pane ID across focus changes until
+    # a supported release can bind the overlay to the invoking pane.
+    # https://github.com/herdrdev/herdr/discussions/702 tracks related overlay placement.
     let opened = (
         ^$herdr plugin pane open --plugin $env.HERDR_PLUGIN_ID --entrypoint pager --env $"HERDR_SCROLLBACK_SOURCE_PANE=($pane)"
         | complete
@@ -45,18 +47,16 @@ def "main view" []: nothing -> string {
         exit $capture.exit_code
     }
 
-    # #WORKAROUND: Hide NVIM to keep Page in the overlay when Herdr was launched from Neovim.
-    # Date: 2026-12-18
-    # Status: Pending
-    hide-env --ignore-errors NVIM
     # #WORKAROUND: Append a final newline when Herdr's capture lacks one.
     # Date: 2026-12-18
-    # Status: Pending
-    # Herdr can end the capture on an ANSI reset, which Page needs followed by a newline.
+    # Status: https://github.com/I60R/page/issues/53 Recheck once a Page release preserves the final line at EOF.
+    # Herdr 0.9.5 can return ANSI without a final newline. Page 4.6.3 drops
+    # the final line of piped input in that case.
     let output = if ($capture.stdout | str ends-with (char newline)) {
         $capture.stdout
     } else {
         $capture.stdout + (char newline)
     }
-    $output | ^page -n "Herdr scrollback"
+    # An empty address starts a fresh Neovim in the overlay.
+    $output | ^page -a "" -n "Herdr scrollback"
 }
