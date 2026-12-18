@@ -65,6 +65,5 @@ def "main view" []: nothing -> string {
     } else {
         $capture.stdout + (char newline)
     }
-    # An empty address starts a fresh Neovim in the overlay.
-    $output | ^page -a "" -n "Herdr scrollback"
+    $output | ^page -n "Herdr scrollback"
 }
