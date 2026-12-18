@@ -16,9 +16,12 @@ def "main open" []: nothing -> nothing {
     # #WORKAROUND: Pass the source pane ID explicitly when opening a Herdr overlay.
     # Date: 2026-12-18
     # Status: https://github.com/herdrdev/herdr/blob/master/CONTRIBUTING.md A human can request support for targeting the invoking pane in Discussions.
-    # Herdr 0.9.5 and preview 47171967debc take overlay context from the pane
-    # active at open time. Keep the action's pane ID across focus changes until
-    # a supported release can bind the overlay to the invoking pane.
+    # Herdr 0.9.5, preview 47171967debc and master fc0f99a reject an overlay
+    # target pane and derive context from the active pane at open time.
+    # In 0.9.5 a targeted zoomed pane can carry the source context, but it
+    # creates a split and clears an existing zoom when it closes.
+    # Keep the action's pane ID across focus changes until a supported release
+    # can bind the overlay to the invoking pane and preserve the previous zoom.
     # https://github.com/herdrdev/herdr/discussions/702 tracks related overlay placement.
     let opened = (
         ^$herdr plugin pane open --plugin $env.HERDR_PLUGIN_ID --entrypoint pager --env $"HERDR_SCROLLBACK_SOURCE_PANE=($pane)"
