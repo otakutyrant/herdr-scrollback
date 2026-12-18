@@ -52,9 +52,11 @@ def "main view" []: nothing -> string {
 
     # #WORKAROUND: Append a final newline when Herdr's capture lacks one.
     # Date: 2026-12-18
-    # Status: https://github.com/I60R/page/issues/53 Recheck once a Page release preserves the final line at EOF.
+    # Status: https://github.com/I60R/page/pull/54 Tested EOF fix awaiting upstream review, release and packaging.
     # Herdr 0.9.5 can return ANSI without a final newline. Page 4.6.3 drops
-    # the final line of piped input in that case.
+    # the final line of piped input in that case (https://github.com/I60R/page/issues/53).
+    # The installed Page and current nixpkgs package are still 4.6.3. Remove this only after
+    # verifying the fixed distributed binary with an unterminated ANSI capture.
     let output = if ($capture.stdout | str ends-with (char newline)) {
         $capture.stdout
     } else {
