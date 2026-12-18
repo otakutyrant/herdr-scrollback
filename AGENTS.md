@@ -9,11 +9,12 @@ This project follows Tyrant conventions for comment maintenance. The plugin is a
 # Workflows
 
 Read [README.md](README.md) for runtime requirements and plugin behavior. Use `nu herdr-scrollback.nu --help` to check that the entry point loads.
-Use `nur --help` to discover the comment inventory task.
+Use `nur --help` to discover the comment inventory task. Before changing it,
+read [nurfile](nurfile) and [the listing script](tasks/list_comments.nu).
 
 # Implementation details
 
-Read [Comments guide](docs/Comments%20guide.md) before reviewing source
-comments. Keep logic tautologies, workaround explanations, excuses, and other
-comments by default. Review their labels and status during routine comment work.
-Resolve or remove them when the task calls for it.
+Before writing or reviewing source comments, read the classification and
+stale comment sections of the [Comments guide](docs/Comments%20guide.md).
+For labeled notes, also read the tracking and listing sections. Review Nushell
+comment format manually and preserve custom command help.
