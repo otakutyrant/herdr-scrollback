@@ -88,7 +88,7 @@ export def list-comments [...categories: string]: nothing -> table {
 
     git ls-files -z --cached --others --exclude-standard
     | split row (char nul)
-    | where (($it == nurfile or $it =~ '\.(lua|cts|js|jsx|mjs|mts|nix|nu|py|rs|ts|tsx)$')
+    | where (($it == nurfile or $it =~ '\.(lua|cts|js|jsx|mjs|mts|nix|nu|py|rs|toml|ts|tsx)$')
         and ($it | path type) == file)
     | uniq
     | each {|file| source-comments $file ...$selected }

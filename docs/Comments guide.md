@@ -1,4 +1,4 @@
-Revision: 6
+Revision: 7
 
 # Classify comments
 
@@ -87,19 +87,6 @@ const LEXICON_INSERT_BATCH_SIZE = 4000;
 
 # List labeled comments
 
-If the project has no listing task, copy `assets/list_comments.nu` from the
-`project-agents-md` skill to `tasks/list_comments.nu` in the project. Expose the
-command through `nurfile` before working on the comment list.
-
-```nu
-use tasks/list_comments.nu list-comments
-
-# List labeled source comments and their locations.
-export def "nur comments list" [...categories: string]: nothing -> table {
-    list-comments ...$categories
-}
-```
-
 Run `nur comments list` from the project root to list all labeled comments, or
 pass `explanation`, `knowledge`, `declaration`, `workaround`, or `excuse` to
 filter the list. The command shows file paths and line numbers, sorted from
@@ -120,66 +107,15 @@ the `Date:` line whenever you update a status.
 
 # Lint comment format
 
-Install the `tyrant-comments` rule group for the project's linter. It **only**
-validates labeled comments (`EXPLANATION:`, `KNOWLEDGE:`, `DECLARATION:`,
-`#WORKAROUND:`, and `#EXCUSE:`): valid label prefixes, calendar dates for
-tracked items, and the order and format of tracking fields. It does **not**
-require every comment in the codebase to carry a label, and it ignores standard
-JSDoc / docstrings, ordinary unlabeled comments, and linter directives. For
-multiline line comments, use consecutive comment lines with the same
-indentation.
+When enabled, the `tyrant-comments` rule group **only** validates labeled
+comments (`EXPLANATION:`, `KNOWLEDGE:`, `DECLARATION:`, `#WORKAROUND:`, and
+`#EXCUSE:`): valid label prefixes, calendar dates for tracked items, and the
+order and format of tracking fields. It does **not** require every comment in
+the codebase to carry a label, and it ignores standard JSDoc / docstrings,
+ordinary unlabeled comments, and linter directives. For multiline line comments,
+use consecutive comment lines with the same indentation.
 
 You still need to review manually whether a comment fits its category, is stale,
 or can be removed. The linter only checks formatting—it does not check upstream
 URLs or verify statuses. Languages without a supported linter rely on manual
 review.
-
-## Oxlint
-
-Merge this into the project's configuration for JavaScript and TypeScript files:
-
-```ts
-jsPlugins: [
-  {
-    name: "tyrant-comments",
-    specifier: "./tools/tyrant_comments/oxlint/index.ts",
-  },
-],
-rules: {
-  "tyrant-comments/enforce-comment-format": "error",
-},
-```
-
-The rule reads actual line and block comments.
-
-## Pylint
-
-Load the plugin and enable `enforce-comment-format` in the project's
-configuration. Merge these options into existing sections:
-
-```toml
-[tool.pylint.main]
-init-hook = "import sys; from pathlib import Path; sys.path.insert(0, str(Path.cwd()))"
-load-plugins = ["tools.tyrant_comments.pylint"]
-
-[tool.pylint."messages control"]
-enable = ["enforce-comment-format"]
-```
-
-The rule reads Python line comments, including source passed via `--from-stdin`.
-Put `#` before the label:
-
-```python
-# #EXCUSE: Keep the duplicate parser until both callers can share one.
-# Date: 2026-12-17
-# Status: Pending
-parsed = parse_legacy_input(raw)
-```
-
-# Verify enforcement
-
-Run the project's normal lint task. Confirm that standard unlabeled
-comments/JSDoc, valid `EXPLANATION:` / `KNOWLEDGE:` / `DECLARATION:` prefixes,
-and properly formatted `#WORKAROUND:` / `#EXCUSE:` blocks pass, and that a
-missing date, invalid status, or an excuse status containing a URL triggers an
-error.
