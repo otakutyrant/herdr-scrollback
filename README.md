@@ -1,15 +1,14 @@
 # Colored Scrollback for Herdr
 
-Open the focused terminal pane's scrollback in a temporary [Page] overlay.
-Page uses Neovim to display the original terminal colors and lets you search,
-navigate, and yank text with normal Neovim motions. Closing Page returns focus
-to the original pane.
+Open the focused terminal pane's scrollback in an [nvimpager] overlay.
+Search, navigate, and yank colored output with Neovim motions. Closing the
+overlay returns focus to the pane that was active when it opened.
 
-[Page]: https://github.com/I60R/page
+[nvimpager]: https://github.com/lucc/nvimpager
 
 ## Install
 
-On Linux, install Herdr 0.9.5 or later and make `nu`, `page`, and `nvim`
+On Linux, install Herdr 0.9.5 or later and make `nu`, `nvimpager`, and `nvim`
 available on the Herdr server's `PATH`.
 
 ```text
@@ -30,5 +29,5 @@ Use Herdr's **Reload Config** action to load the shortcut. Press
 `Alt+Shift+h` to browse the focused pane's saved terminal output. Search
 with `/` and close the pager with `q`.
 
-The plugin reads a snapshot on each invocation and passes it directly to
-Page. It requests up to 100,000 rendered rows from Herdr's retained scrollback.
+Each invocation pipes up to 100,000 rendered rows from Herdr to nvimpager.
+Forced pager mode keeps even short captures open until you quit.

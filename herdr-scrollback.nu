@@ -1,4 +1,4 @@
-# Open the focused Herdr pane's ANSI scrollback in the Neovim-backed Page pager.
+# Open the focused Herdr pane's ANSI scrollback in nvimpager.
 
 def main [] {
     help main
@@ -47,15 +47,5 @@ def "main view" []: nothing -> string {
         exit $capture.exit_code
     }
 
-    # #WORKAROUND: Append a final newline when Herdr's capture lacks one.
-    # Date: 2026-12-18
-    # Status: https://github.com/I60R/page/pull/54 Verify unterminated ANSI input once the tested fix (0ece50b) ships.
-    # KNOWLEDGE: Herdr 0.9.5 can return a capture without a final
-    # newline. Page 4.6.3 drops that last line when reading from a pipe.
-    let output = if ($capture.stdout | str ends-with (char newline)) {
-        $capture.stdout
-    } else {
-        $capture.stdout + (char newline)
-    }
-    $output | ^page -n "Herdr scrollback"
+    $capture.stdout | ^nvimpager -p -- --cmd "set nomodeline"
 }

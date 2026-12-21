@@ -1,10 +1,10 @@
 # Purpose and scope
 
-Open the focused Herdr pane’s rendered ANSI scrollback in a temporary Page overlay. Preserve the original colors and return focus to the source pane when the pager closes.
+Open the focused Herdr pane’s rendered ANSI scrollback in a temporary nvimpager overlay. Preserve the original colors and return focus to the source pane when the pager closes.
 
 # Technical foundation
 
-This project follows Tyrant conventions for comment maintenance. The plugin is a Nushell script driven by Herdr actions. It uses Herdr, Page, and Neovim from the server’s PATH.
+This project follows Tyrant conventions for comment maintenance. The plugin is a Nushell script driven by Herdr actions. It uses Herdr, nvimpager, and Neovim from the server’s PATH.
 
 # Workflows
 
