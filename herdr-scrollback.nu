@@ -16,7 +16,7 @@ def "main open" []: nothing -> nothing {
     # #WORKAROUND: Pass the source pane ID explicitly when opening a Herdr overlay.
     # Date: 2026-12-18
     # Status: https://github.com/herdrdev/herdr/discussions/6496 Await overlay targeting that preserves focus and zoom.
-    # EXPLANATION: KNOWLEDGE: Herdr 0.9.5 rejects --target-pane for overlays. If
+    # KNOWLEDGE: Herdr 0.9.5 rejects --target-pane for overlays. If
     # focus moves before opening, the environment preserves the source ID, but
     # closing the overlay restores focus to the pane active at open time.
     # Targeting a zoomed pane instead creates a split and clears any prior zoom.
@@ -50,7 +50,7 @@ def "main view" []: nothing -> string {
     # #WORKAROUND: Append a final newline when Herdr's capture lacks one.
     # Date: 2026-12-18
     # Status: https://github.com/I60R/page/pull/54 Verify unterminated ANSI input once the tested fix (0ece50b) ships.
-    # EXPLANATION: KNOWLEDGE: Herdr 0.9.5 can return a capture without a final
+    # KNOWLEDGE: Herdr 0.9.5 can return a capture without a final
     # newline. Page 4.6.3 drops that last line when reading from a pipe.
     let output = if ($capture.stdout | str ends-with (char newline)) {
         $capture.stdout

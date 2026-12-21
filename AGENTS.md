@@ -14,6 +14,10 @@ read [nurfile](nurfile) and [the listing script](tasks/list_comments.nu).
 
 # Implementation details
 
+Explanation comments are banned, including `EXPLANATION:` and the paired
+`EXPLANATION: KNOWLEDGE:` label. Keep only the maintenance constraint under
+`KNOWLEDGE:`. Run `nur comments check` to enforce the ban.
+
 Before writing or reviewing source comments, read the classification and
 stale comment sections of the [Comments guide](docs/Comments%20guide.md).
 For labeled notes, also read the tracking and listing sections. Review Nushell

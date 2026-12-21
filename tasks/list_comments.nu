@@ -98,6 +98,23 @@ export def list-comments [...categories: string]: nothing -> table {
     | reject --optional order
 }
 
+# Reject project-banned labels, including either part of a paired label.
+export def check-comment-labels [...banned: string]: nothing -> nothing {
+    if ($banned | is-empty) { return }
+    let violations = (list-comments ...$banned | each {|note|
+        $"($note.file):($note.line): banned comment label in ($note.category)"
+    })
+    if ($violations | is-not-empty) {
+        error make {
+            msg: ($violations | str join (char nl))
+            label: {
+                text: "Banned categories"
+                span: (metadata $banned).span
+            }
+        }
+    }
+}
+
 # List labeled source comments from the project root.
 def main [
     ...categories: string # Filter by explanation, knowledge, declaration, workaround, or excuse.

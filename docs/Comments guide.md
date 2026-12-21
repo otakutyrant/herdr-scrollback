@@ -1,4 +1,4 @@
-Revision: 8
+Revision: 9
 
 # Classify comments
 
@@ -21,6 +21,13 @@ five categories. Explanation and Knowledge can overlap.
 - **Excuse** (`#EXCUSE:`): Justifies a lazy shortcut or hack for a problem we
   can fix locally. Never write new excuses, and actively fix the code behind
   existing ones.
+
+## Apply project restrictions first
+
+Check `AGENTS.md` for banned labels. A ban applies whenever the label appears,
+including in a pair. If the project bans explanations, delete standalone
+explanations and keep only the actionable pitfall under `KNOWLEDGE:` in a shared
+note. Never disguise an explanation by changing its label.
 
 ## When both audiences need the same note
 
@@ -132,6 +139,9 @@ ordinary unlabeled comments, and linter directives. For multiline line comments,
 use consecutive comment lines with the same indentation.
 
 You still need to review manually whether a comment fits its labels, is stale,
-or can be removed. The linter only checks formatting—it does not check upstream
-URLs or verify statuses. Languages without a supported linter rely on manual
-review.
+or can be removed. Oxlint and Pylint also reject labels banned by the project.
+Use the same lowercase names as the inventory filters. The default ban list is
+empty. Where configured, run `nur comments check` to check the inventory,
+including files outside the native linters. The inventory recognizes labels at
+the start of comment lines. Review inline comments, meaning and upstream
+statuses manually.
