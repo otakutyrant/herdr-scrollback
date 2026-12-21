@@ -1,15 +1,12 @@
-Revision: 7
+Revision: 8
 
 # Classify comments
 
 Review existing comments and any new comments you are about to write using these
-five categories, each with an explicit label prefix when labeled:
+five categories. Explanation and Knowledge can overlap.
 
-- **Explanation** (`EXPLANATION:`): Explains code to humans who lack the
-  background knowledge (including restating syntax or logic). Because agents
-  write and maintain the source code, humans rarely need code explanations. Keep
-  explanations to a minimum or omit them completely, unless the project's
-  `AGENTS.md` says otherwise.
+- **Explanation** (`EXPLANATION:`): Gives human readers the background they need
+  to understand the code. Skip obvious restatements.
 - **Knowledge** (`KNOWLEDGE:`): Explains hidden rules, edge cases, or pitfalls
   specifically for agents (and human maintainers). Without this, changes will
   easily go astray. Add this when a user corrects your mistake, or proactively
@@ -24,6 +21,22 @@ five categories, each with an explicit label prefix when labeled:
 - **Excuse** (`#EXCUSE:`): Justifies a lazy shortcut or hack for a problem we
   can fix locally. Never write new excuses, and actively fix the code behind
   existing ones.
+
+## When both audiences need the same note
+
+Ask two questions independently. Does a human reader need background to
+understand this code? Does an agent changing it need to know a constraint or
+pitfall to avoid a mistake? If both answers are yes, write
+`EXPLANATION: KNOWLEDGE:` in that order on the first line and explain it once.
+
+```ts
+// EXPLANATION: KNOWLEDGE: A timeout only ends the client's wait. The server
+// can still commit the write, so retries must reuse the same request ID.
+```
+
+Use only the matching label when just one answer is yes. A fact that an agent
+needs can also interest a human without requiring an explanation. Keep separate
+notes for unrelated facts and preserve the labels and fields of tracked items.
 
 # Handle surprises and stale comments
 
@@ -51,9 +64,9 @@ Use explicit category labels so readers and tooling can distinguish them at a
 glance. Not every comment needs a label—handle multiline comments by form:
 
 - **API / contract docs (JSDoc, docstrings, `@param`, `@returns`, `@throws`)**:
-  Keep standard documentation format without forcing a category label. Only add
-  `DECLARATION:` or `KNOWLEDGE:` when embedding a specific design constraint or
-  runtime trap inside the block.
+  Keep standard documentation format without forcing a category label. Add
+  `DECLARATION:`, `KNOWLEDGE:`, or the paired prefix when embedding a specific
+  design constraint or runtime trap inside the block.
 - **Linter directives (for example, `// oxlint-disable-next-line ...`)**: Exempt
   from comment labels.
 - **Single-line / brief declarations, knowledge, and explanations**: Prefix with
@@ -93,6 +106,9 @@ filter the list. The command shows file paths and line numbers, sorted from
 oldest to newest. You can also run `nu tasks/list_comments.nu` directly with the
 same arguments.
 
+Either filter matches a paired note. Listing both filters together returns it
+once. Count it once in each category and once in the total number of comments.
+
 # Clean up workarounds and excuses
 
 Run `nur comments list workaround excuse` and pick the oldest actionable item
@@ -115,7 +131,7 @@ the codebase to carry a label, and it ignores standard JSDoc / docstrings,
 ordinary unlabeled comments, and linter directives. For multiline line comments,
 use consecutive comment lines with the same indentation.
 
-You still need to review manually whether a comment fits its category, is stale,
+You still need to review manually whether a comment fits its labels, is stale,
 or can be removed. The linter only checks formatting—it does not check upstream
 URLs or verify statuses. Languages without a supported linter rely on manual
 review.

@@ -37,12 +37,13 @@ def source-comments [file: path, ...selected: string]: nothing -> table {
     let lines = source-lines $file
     $lines | enumerate | each {|line|
         let header = ($line.item
-            | parse --regex '^\s*(?<prefix>--|//+|/\*+|\*|#)\s*(?<marker>EXPLANATION|KNOWLEDGE|DECLARATION|#WORKAROUND|#EXCUSE):\s*(?<comment>.*?)(?:\s*\*/)?\s*$'
+            | parse --regex '^\s*(?<prefix>--|//+|/\*+|\*|#)\s*(?<marker>EXPLANATION: KNOWLEDGE|EXPLANATION|KNOWLEDGE|DECLARATION|#WORKAROUND|#EXCUSE):\s*(?<comment>.*?)(?:\s*\*/)?\s*$'
             | get --optional 0)
         if $header == null {
             return null
         }
         let category = match $header.marker {
+            'EXPLANATION: KNOWLEDGE' => 'explanation+knowledge'
             'EXPLANATION' => 'explanation'
             'KNOWLEDGE' => 'knowledge'
             'DECLARATION' => 'declaration'
@@ -51,7 +52,7 @@ def source-comments [file: path, ...selected: string]: nothing -> table {
             _ => { return null }
         }
         let tracked = $category in [workaround excuse]
-        if $category not-in $selected {
+        if not ($category | split row + | any {|label| $label in $selected }) {
             return null
         }
 
