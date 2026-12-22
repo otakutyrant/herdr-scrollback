@@ -1,4 +1,4 @@
-Revision: 9
+Revision: 10
 
 # Classify comments
 
@@ -115,6 +115,25 @@ same arguments.
 
 Either filter matches a paired note. Listing both filters together returns it
 once. Count it once in each category and once in the total number of comments.
+
+# Report comment changes
+
+If you added, removed, or edited source comments, report your changes near the
+end of the final answer alongside the other required details. Compare the
+comments you started with to those you left behind. Skip the report if you
+changed none.
+
+For each affected category except `DECLARATION`, give separate counts for
+additions and removals, for example `KNOWLEDGE +2 −1`. Count a multiline note
+once and a paired note once per label. Count an edit as removing the old note
+and adding the new one under their respective categories. Group comments without
+a label under `Unlabeled`.
+
+For each changed `DECLARATION`, quote the full comment verbatim, including
+continuation lines, and give its repository-relative file path and line number.
+Mark added and removed declarations explicitly. Use the original location for
+removals and the final location for additions. For edits, show both versions
+with their respective locations.
 
 # Clean up workarounds and excuses
 

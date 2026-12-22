@@ -14,6 +14,10 @@ read [nurfile](nurfile) and [the listing script](tasks/list_comments.nu).
 
 # Implementation details
 
+When you change source comments, follow
+[Report comment changes](docs/Comments%20guide.md#report-comment-changes) in
+your final answer.
+
 Explanation comments are banned, including `EXPLANATION:` and the paired
 `EXPLANATION: KNOWLEDGE:` label. Keep only the maintenance constraint under
 `KNOWLEDGE:`. Run `nur comments check` to enforce the ban.
