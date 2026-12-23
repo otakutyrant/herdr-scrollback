@@ -1,5 +1,4 @@
 # Open the focused Herdr pane's ANSI scrollback in nvimpager.
-
 def main [] {
     help main
 }

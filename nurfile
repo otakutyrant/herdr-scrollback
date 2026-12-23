@@ -1,6 +1,6 @@
 use tasks/list_comments.nu [list-comments check-comment-labels]
 
-# List labeled source comments and their locations.
+# List labeled comments by default or pass unlabeled for review.
 export def "nur comments list" [...categories: string]: nothing -> table {
     list-comments ...$categories
 }

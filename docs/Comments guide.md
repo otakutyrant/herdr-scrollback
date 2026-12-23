@@ -1,4 +1,4 @@
-Revision: 10
+Revision: 11
 
 # Classify comments
 
@@ -14,7 +14,9 @@ five categories. Explanation and Knowledge can overlap.
 - **Declaration** (`DECLARATION:`): Captures the user's true design intentions
   and constraints (similar to an ADR). Distill these from user prompts. If a new
   prompt conflicts with an existing declaration, judge whether to update the
-  declaration or pause and ask the user to clarify.
+  declaration or pause and ask the user to clarify. Classify section headings as
+  declarations. For example, write `# DECLARATION: Editor` for a group of editor
+  packages.
 - **Workaround explanation** (`#WORKAROUND:`): Explains why local code works
   around an upstream bug or limit that we cannot fix ourselves yet. Keep it
   until we upgrade to an upstream version that fixes the issue.
@@ -45,6 +47,13 @@ Use only the matching label when just one answer is yes. A fact that an agent
 needs can also interest a human without requiring an explanation. Keep separate
 notes for unrelated facts and preserve the labels and fields of tracked items.
 
+## Trace uncertain comments
+
+Read the surrounding code and its callers. Use `git blame`, `git log -S` and the
+introducing diff to check why the note exists. Look for the original request or
+decision before attributing a design choice to the user. If the evidence is
+inconclusive, report the uncertainty instead of guessing.
+
 # Handle surprises and stale comments
 
 When code behavior contradicts expectations and causes a surprise, analyze it
@@ -70,12 +79,17 @@ actual code or behavior, delete it immediately.
 Use explicit category labels so readers and tooling can distinguish them at a
 glance. Not every comment needs a label—handle multiline comments by form:
 
-- **API / contract docs (JSDoc, docstrings, `@param`, `@returns`, `@throws`)**:
-  Keep standard documentation format without forcing a category label. Add
-  `DECLARATION:`, `KNOWLEDGE:`, or the paired prefix when embedding a specific
-  design constraint or runtime trap inside the block.
-- **Linter directives (for example, `// oxlint-disable-next-line ...`)**: Exempt
-  from comment labels.
+- **Directives** are exempt. Keep the native spelling and placement that the
+  tool reads, including inline suppressions, file settings and project checks
+  such as `no-bash-allow`. Keep any required reason in the directive. Classify
+  separate maintenance notes and track workarounds as usual.
+- **Reference and help text** may keep its native form when an actual consumer
+  needs it. Check command help, generated references, callers and configured
+  contract checks. Preserve required tags and signatures. A documentation
+  delimiter alone grants no exemption. Remove redundant prose and put useful
+  maintenance constraints under `KNOWLEDGE:`. There is no Documentation label.
+- **Structural markers** are exempt only where the project explicitly requires
+  them. Keep the exact spelling and scope in the project's instructions.
 - **Single-line / brief declarations, knowledge, and explanations**: Prefix with
   `EXPLANATION:`, `KNOWLEDGE:`, or `DECLARATION:`. For multiline notes, use
   consecutive line comments with matching indentation and put the label only on
@@ -112,6 +126,14 @@ pass `explanation`, `knowledge`, `declaration`, `workaround`, or `excuse` to
 filter the list. The command shows file paths and line numbers, sorted from
 oldest to newest. You can also run `nu tasks/list_comments.nu` directly with the
 same arguments.
+
+Run `nur comments list unlabeled` to review candidates separately or combine
+`unlabeled` with label filters. This opt-in filter adds no label or lint ban.
+The listing shows the first content line of each candidate, including inline
+notes, section headings and prose in documentation blocks. It skips recognized
+directives, shebangs, Nushell command help and configured project markers.
+Review the source before acting. Text matching can mistake multiline strings for
+comments, group adjacent notes, or miss unfamiliar syntax and exemptions.
 
 Either filter matches a paired note. Listing both filters together returns it
 once. Count it once in each category and once in the total number of comments.
@@ -162,5 +184,5 @@ or can be removed. Oxlint and Pylint also reject labels banned by the project.
 Use the same lowercase names as the inventory filters. The default ban list is
 empty. Where configured, run `nur comments check` to check the inventory,
 including files outside the native linters. The inventory recognizes labels at
-the start of comment lines. Review inline comments, meaning and upstream
-statuses manually.
+the start of comment lines. Review inline labels, meaning and upstream statuses
+manually.
