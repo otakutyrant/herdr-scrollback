@@ -1,13 +1,13 @@
 id = "otakutyrant.scrollback"
-name = "Colored Scrollback"
-version = "0.2.0"
+name = "Agent Navigation and Colored Scrollback"
+version = "0.3.0"
 min_herdr_version = "0.9.5"
-description = "Browse the focused Herdr pane's colored scrollback in nvimpager"
+description = "Open native agent navigation, show agent shortcuts or browse terminal output in nvimpager"
 platforms = ["linux"]
 
 [[actions]]
 id = "open"
-title = "Browse pane scrollback in color"
+title = "Browse agent history or terminal output"
 contexts = ["pane"]
 command = ["nu", "--no-config-file", "herdr-scrollback.nu", "open"]
 
